@@ -12,7 +12,7 @@ export const metadata = {
     description:
       'Open weights and adapters, evaluated on four held-out repositories with per-item results published.',
     url: '/models/qori-1',
-    siteName: 'Hadal Research',
+    siteName: 'Hadal',
   },
   twitter: {
     card: 'summary_large_image',
@@ -31,7 +31,7 @@ export default function ModelsPage() {
     <main className="sheet">
       <section className="row pt-10 pb-0">
         <div className="hang">
-          <Link href="/models" className="muted">← Models</Link>
+          <Link href="/" className="muted">← Home</Link>
         </div>
         <div>
           <h1 className="page-title">Qori 1</h1>

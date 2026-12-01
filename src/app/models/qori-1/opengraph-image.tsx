@@ -34,7 +34,7 @@ export default async function Image() {
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-          <span style={{ fontSize: 22, letterSpacing: 3, color: '#6c6862' }}>HADAL RESEARCH</span>
+          <span style={{ fontSize: 22, letterSpacing: 3, color: '#6c6862' }}>HADAL</span>
           <span style={{ fontSize: 22, letterSpacing: 2, color: '#6c6862' }}>OPEN WEIGHTS · 1.7B</span>
         </div>
 

@@ -170,7 +170,6 @@ a:hover, .link:hover { color: var(--accent); text-decoration-color: var(--accent
   align-items: baseline;
   justify-content: space-between;
   gap: 1.5rem;
-  margin-left: calc(var(--gutter) + 2rem);
   padding: 2.2rem 0 1.1rem;
   border-bottom: 1px solid var(--hair);
 }

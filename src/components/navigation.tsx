@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const links = [
-  { href: '/models', label: 'Models' },
-  { href: '/research', label: 'Research' },
+  { href: '/models/qori-1', label: 'Qori 1' },
+  { href: '/models/qori-ocr', label: 'Qori-OCR' },
   { href: '/publications', label: 'Publications' },
   { href: '/blog', label: 'Notes' },
 ];

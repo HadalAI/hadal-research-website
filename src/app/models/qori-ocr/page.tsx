@@ -12,7 +12,7 @@ export const metadata = {
     description:
       '3.13M parameters, 4.05 MB int8, 11.4 ms on one x86 core. On identical crops, a 1.11M PP-OCRv6 tiny is 8.3 points more accurate and 2.2× faster.',
     url: '/models/qori-ocr',
-    siteName: 'Hadal Research',
+    siteName: 'Hadal',
   },
   twitter: {
     card: 'summary',
@@ -32,8 +32,8 @@ export default function QoriOcrPage() {
     <main className="sheet">
       <section className="row pt-10 pb-0">
         <div className="hang">
-          <Link href="/models" className="muted">
-            ← Models
+          <Link href="/" className="muted">
+            ← Home
           </Link>
         </div>
         <div>
