@@ -1,23 +1,226 @@
+import Link from 'next/link';
+import InstallBox from '@/components/install-box';
+
+const FEATURES = [
+  {
+    title: 'A real terminal UI',
+    body: 'Streaming answers, collapsible thinking and tool blocks, slash autocomplete, a command palette, live token and cache meters, and clickable approval modes.',
+  },
+  {
+    title: '313 providers, 3,544 models',
+    body: 'OpenAI, Anthropic, Gemini, Responses/Codex, OpenRouter, CommandCode, DeepSeek, Groq, local Ollama and vLLM, plus any OpenAI-compatible endpoint. Connect with /connect or hadal auth and switch live in /models.',
+  },
+  {
+    title: 'Tools, MCP and plugins',
+    body: 'Shell, read/write/edit, atomic patches, web fetch, search, screen control, skills, MCP servers over stdio or HTTP, and Hermes or OpenClaw sidecars.',
+  },
+  {
+    title: 'Memory and sessions in SQLite',
+    body: 'Sessions, full-text message search, durable memory, autolearn, per-session goals and a tool audit trail live in one local database under ~/.hadal.',
+  },
+  {
+    title: 'Approvals and parallel bots',
+    body: 'Pick Smart, Full Access or Always Ask per session. Run hadal orchestrate to fan one prompt out to several bot profiles and optionally synthesize one answer.',
+  },
+  {
+    title: 'Updates built in',
+    body: 'The TUI checks for a newer release at startup and tells you when one exists. Run /update or hadal update; the download is checksum-verified and swapped in place.',
+  },
+];
+
+const COMMANDS = [
+  ['hadal', 'open the TUI'],
+  ['hadal chat -q "…"', 'one-shot or line-mode chat'],
+  ['hadal orchestrate -p "…"', 'run several bot profiles at once'],
+  ['hadal providers', 'list providers and which are ready'],
+  ['hadal auth <provider>', 'store a key in ~/.hadal/auth.json (0600)'],
+  ['hadal doctor', 'check config, keys, DB and workspace'],
+  ['hadal update', 'install the latest release in place'],
+  ['hadal backup', 'snapshot SQLite with VACUUM INTO'],
+];
+
+const RESEARCH = [
+  {
+    name: 'Qori 1',
+    line: 'A 1.7B open model that writes file edits a harness can apply byte-for-byte.',
+    href: '/models/qori-1',
+  },
+  {
+    name: 'Qori-OCR',
+    line: 'A compact CTC word recogniser for English crops, 4.05 MB as int8.',
+    href: '/models/qori-ocr',
+  },
+  {
+    name: 'Publications',
+    line: 'Papers, negative results and reproducibility bundles from the lab.',
+    href: '/publications',
+  },
+  {
+    name: 'Notes',
+    line: 'Working notes and release write-ups.',
+    href: '/blog',
+  },
+];
+
 export default function HomePage() {
   return (
     <main className="sheet">
-      <section className="rise flex min-h-[58vh] flex-col items-center justify-center py-16 text-center">
-        <p className="kicker m-0">Agent · Coming soon</p>
-        <h1 className="hero rise rise-1 mt-4 max-w-[28rem]">
-          Hadal is building an agent.
-        </h1>
-        <p className="lede muted rise rise-2 mt-5 max-w-[30rem]">
-          Simple, focused, and coming soon. Our earlier models and papers remain available above.
-        </p>
-        <p className="meta rise rise-2 mt-8 mb-0 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-          <a href="mailto:hello@hadal.run?subject=Hadal%20Waitlist">Join waitlist</a>
-          <span className="muted" aria-hidden="true">·</span>
-          <a href="mailto:hello@hadal.run">hello@hadal.run</a>
-          <span className="muted" aria-hidden="true">·</span>
-          <a href="https://github.com/HadalAI" target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-        </p>
+      <section className="row pt-10 pb-4">
+        <div className="hang">Hadal · v0.1.0</div>
+        <div>
+          <p className="kicker rise m-0">Terminal coding agent · Rust · Apache-2.0</p>
+          <h1 className="hero product-hero rise rise-1 mt-2">
+            Any subscription. Any model. One lean terminal agent.
+          </h1>
+          <p className="lede rise rise-2 mt-6 max-w-[38rem]">
+            Hadal is a fast, local-first coding agent that lives in your terminal. A single Rust
+            binary with a pufferfish mascot, a full-screen TUI, a CLI, 313 providers and 3,544
+            models. No desktop app, no browser tab, no runtime to babysit.
+          </p>
+          <div className="rise rise-2 mt-7">
+            <InstallBox />
+          </div>
+          <p className="meta mt-5 mb-0 flex flex-wrap gap-x-5 gap-y-2">
+            <a href="https://github.com/okyssta/hadal" target="_blank" rel="noreferrer">
+              Source on GitHub ↗
+            </a>
+            <a href="https://github.com/okyssta/hadal/releases" target="_blank" rel="noreferrer">
+              Releases ↗
+            </a>
+            <Link href="/publications">Research papers →</Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="row mt-8">
+        <div className="hang">Preview</div>
+        <div>
+          <div className="terminal" role="img" aria-label="Illustrative Hadal TUI session">
+            <div className="terminal-bar">
+              <span className="terminal-fish">🐡 hadal</span>
+              <span>openrouter/anthropic/claude-sonnet-4.5 · New chat</span>
+              <span className="terminal-status">ready · 3s</span>
+            </div>
+            <div className="terminal-line">
+              <span className="t-cyan">›</span> fix the flaky auth test and explain the change
+            </div>
+            <div className="terminal-line t-dim">▸ thinking · reading the auth test and credential store</div>
+            <div className="terminal-line">
+              <span className="t-cyan">[tool]</span> read_file {'{"path":"crates/hadal-cli/src/tui.rs"}'}
+            </div>
+            <div className="terminal-line t-dim">[read_file 4ms] ok</div>
+            <div className="terminal-line">
+              <span className="t-cyan">[tool]</span> edit_file {'{"path":"crates/hadal-cli/src/tui.rs"}'}
+            </div>
+            <div className="terminal-line t-amber">approve? edit_file · [y/N] y</div>
+            <div className="terminal-line t-dim">[edit_file 7ms] patched 1 hunk</div>
+            <div className="terminal-line terminal-answer">
+              Fixed the stale token check and added a regression test. The session kept the
+              prefix cache warm; 2,184 tokens in, 412 out.
+            </div>
+            <div className="terminal-foot">
+              <span>ready</span>
+              <span>↑2.1k ↓412 · cache 68% · 94 tok/s · R34%</span>
+              <span className="terminal-approval">Always Ask ▾</span>
+            </div>
+          </div>
+          <p className="meta mt-2 mb-0">Illustrative session · actual layout depends on terminal size and theme</p>
+        </div>
+      </section>
+
+      <section className="row mt-10">
+        <div className="hang">§ 01</div>
+        <div>
+          <h2 className="section-title">What is inside</h2>
+          <div className="feature-grid">
+            {FEATURES.map((f) => (
+              <article key={f.title} className="feature-card">
+                <h3>{f.title}</h3>
+                <p className="muted m-0">{f.body}</p>
+              </article>
+            ))}
+          </div>
+          <p className="muted mt-5 mb-0 max-w-[38rem]">
+            Bring your own key or existing subscription. Credentials stay local in{' '}
+            <code>~/.hadal/auth.json</code> with mode 0600, and provider wire formats cover OpenAI,
+            Anthropic, Gemini, OpenAI Responses and OpenAI-compatible endpoints. Tools, MCP servers
+            and plugins run as your user, so install only what you trust.
+          </p>
+        </div>
+      </section>
+
+      <section className="row mt-10" id="install">
+        <div className="hang">§ 02</div>
+        <div>
+          <h2 className="section-title">Get started</h2>
+          <ol className="steps">
+            <li>
+              <span className="step-title">Install the binary</span>
+              <p className="muted m-0">
+                Use the one-line command above, or grab a release archive for Linux x86_64/ARM64,
+                macOS Intel/Apple Silicon or Windows x86_64 from{' '}
+                <a href="https://github.com/okyssta/hadal/releases" target="_blank" rel="noreferrer">
+                  GitHub Releases
+                </a>
+                . From source: <code>git clone https://github.com/okyssta/hadal.git && cd hadal && cargo build --release</code>.
+              </p>
+            </li>
+            <li>
+              <span className="step-title">Connect a provider</span>
+              <p className="muted m-0">
+                Run <code>hadal auth deepseek</code> (or another provider id), or type{' '}
+                <code>/connect</code> inside the TUI. Then pick a model with <code>/models</code>.
+              </p>
+            </li>
+            <li>
+              <span className="step-title">Open the TUI</span>
+              <p className="muted m-0">
+                Bare <code>hadal</code> opens the TUI. Use <code>/goal</code>,{' '}
+                <code>/thinking</code>, <code>/compact</code>, <code>/approval</code> and{' '}
+                <code>/status</code>; press <code>Ctrl+P</code> for the command palette.
+              </p>
+            </li>
+            <li>
+              <span className="step-title">Stay current</span>
+              <p className="muted m-0">
+                <code>hadal update</code>, or <code>/update</code> in the TUI, checks GitHub
+                Releases, verifies the published SHA-256 and replaces the binary. Set{' '}
+                <code>HADAL_NO_UPDATE_CHECK=1</code> to skip the startup notice.
+              </p>
+            </li>
+          </ol>
+
+          <h3 className="mono-label mt-8 mb-3">Command sheet</h3>
+          <div className="command-grid">
+            {COMMANDS.map(([cmd, desc]) => (
+              <div key={cmd} className="command-row">
+                <code>{cmd}</code>
+                <span className="muted">{desc}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="row mt-10">
+        <div className="hang">§ 03</div>
+        <div>
+          <h2 className="section-title">From the lab</h2>
+          <p className="muted max-w-[38rem]">
+            Hadal grows out of Hadal Research. The open models, papers and working notes stay
+            available in the archive.
+          </p>
+          <div className="hair-list">
+            {RESEARCH.map((r) => (
+              <div key={r.href}>
+                <p className="m-0">
+                  <Link href={r.href}>{r.name}</Link>
+                </p>
+                <p className="muted m-0 mt-1">{r.line}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
     </main>
   );

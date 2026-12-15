@@ -22,6 +22,14 @@ export default function Navigation() {
           </Link>
         );
       })}
+      <a
+        href="https://github.com/okyssta/hadal"
+        target="_blank"
+        rel="noreferrer"
+        className="nav-link"
+      >
+        GitHub ↗
+      </a>
     </nav>
   );
 }

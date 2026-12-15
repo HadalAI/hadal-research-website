@@ -270,6 +270,187 @@ a:hover, .link:hover { color: var(--accent); text-decoration-color: var(--accent
 .site-foot a { color: var(--muted); }
 .site-foot a:hover { color: var(--accent); }
 
+/* ----------------------------------------------------------------- product */
+
+.product-hero {
+  max-width: 36rem;
+  font-size: clamp(1.65rem, 3.1vw, 2.1rem);
+  line-height: 1.18;
+}
+
+.install {
+  border: 1px solid var(--hair);
+  background: rgba(28, 93, 90, 0.035);
+  max-width: 42rem;
+}
+.install-tabs {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--hair);
+  background: var(--mark);
+}
+.install-tab {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  padding: 0.55rem 0.85rem;
+  color: var(--muted);
+  border: 0;
+  border-right: 1px solid var(--hair);
+  background: transparent;
+  cursor: pointer;
+}
+.install-tab.is-active { color: var(--ink); background: var(--paper); }
+.install-tab:hover { color: var(--accent); }
+.install-direct {
+  margin-left: auto;
+  align-self: center;
+  padding: 0 0.85rem;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+}
+.install-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 0.9rem;
+  font-family: var(--mono);
+}
+.install-prompt { color: var(--accent); font-size: 0.78rem; }
+.install-cmd {
+  flex: 1;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+.install-copy {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background: var(--paper);
+  border: 1px solid var(--hair);
+  padding: 0.35rem 0.55rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.install-copy:hover { border-color: var(--accent); }
+.install-note {
+  margin: 0;
+  padding: 0.55rem 0.9rem 0.7rem;
+  border-top: 1px solid var(--hair);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.install-note code { font-family: var(--mono); font-size: 0.72em; }
+
+.terminal {
+  max-width: 46rem;
+  border: 1px solid var(--hair);
+  background: #13161b;
+  color: #e7e2d8;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.65;
+  box-shadow: 3px 3px 0 rgba(22, 24, 29, 0.06);
+  overflow: hidden;
+}
+.terminal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid #2a2f38;
+  color: #9aa0aa;
+  font-size: 0.62rem;
+}
+.terminal-fish { color: #5ec8c2; }
+.terminal-status { margin-left: auto; }
+.terminal-line { padding: 0.12rem 0.85rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.terminal-line:first-of-type { padding-top: 0.8rem; }
+.terminal-answer { padding-bottom: 0.8rem; color: #f1ede4; }
+.terminal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  padding: 0.5rem 0.85rem;
+  border-top: 1px solid #2a2f38;
+  color: #8e96a2;
+  font-size: 0.6rem;
+}
+.terminal-approval { margin-left: auto; color: #13161b; background: #e7c66b; padding: 0 0.4rem; }
+.t-dim { color: #8e96a2; }
+.t-cyan { color: #5ec8c2; }
+.t-amber { color: #e7c66b; }
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+.feature-card { border-top: 1px solid var(--hair); padding-top: 0.8rem; }
+.feature-card h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 0.98rem;
+  margin: 0 0 0.35rem;
+  line-height: 1.35;
+}
+.feature-card p { font-size: 0.88rem; line-height: 1.6; }
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+  display: grid;
+  gap: 1.2rem;
+}
+.steps > li { counter-increment: step; position: relative; padding-left: 2rem; }
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  width: 1.35rem;
+  height: 1.35rem;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: var(--accent);
+  border: 1px solid var(--hair);
+  background: var(--mark);
+}
+.step-title { display: block; font-family: var(--display); font-size: 0.95rem; margin-bottom: 0.15rem; }
+.steps p { font-size: 0.88rem; line-height: 1.62; }
+.steps code, .command-row code {
+  font-family: var(--mono);
+  font-size: 0.74em;
+  background: rgba(28, 93, 90, 0.06);
+  padding: 0.05em 0.28em;
+}
+.command-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--hair);
+}
+.command-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.6rem 0.8rem 0.6rem 0;
+  border-bottom: 1px solid var(--hair);
+}
+.command-row code { background: none; padding: 0; font-size: 0.7rem; color: var(--ink); }
+.command-row span { font-size: 0.78rem; line-height: 1.45; }
+
 /* ----------------------------------------------------------------- motion */
 
 .rise { animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -285,7 +466,14 @@ a:hover, .link:hover { color: var(--accent); text-decoration-color: var(--accent
   body { font-size: 17px; }
   .row { grid-template-columns: 1fr; gap: 0.35rem; }
   .hang { text-align: left; padding-top: 0; }
-  .site-head { flex-direction: column; gap: 0.9rem; }
+  .site-head { flex-direction: column; gap: 0.9rem; margin-left: 0; }
+  .feature-grid, .command-grid { grid-template-columns: 1fr; }
+  .terminal { font-size: 0.63rem; }
+  .terminal-line { padding-left: 0.65rem; padding-right: 0.65rem; }
+  .terminal-bar, .terminal-foot { padding-left: 0.65rem; padding-right: 0.65rem; }
+  .install-direct { display: none; }
+  .install-tab { padding: 0.55rem 0.65rem; }
+  .install-cmd { font-size: 0.66rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
