@@ -66,7 +66,7 @@ export default function HomePage() {
   return (
     <main className="sheet">
       <section className="row pt-10 pb-4">
-        <div className="hang">Hadal · v0.1.0</div>
+        <div className="hang">Hadal · v0.2.0</div>
         <div>
           <p className="kicker rise m-0">Terminal coding agent · Rust · Apache-2.0</p>
           <h1 className="hero product-hero rise rise-1 mt-2">
