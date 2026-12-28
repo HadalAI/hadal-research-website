@@ -9,13 +9,14 @@ export default function ResearchPage() {
       <div className="site-shell">
         <header className="doc-head">
           <h1 className="doc-title">
-            Two programmes,
+            Four programmes,
             <br />
             and only what has been measured.
           </h1>
           <p className="doc-lede">
-            What a model does with position when there is more of it than it can index, and what it
-            takes for a number to mean what it claims.
+            What a model does with position when there is more of it than it can index, what it
+            takes for a number to mean what it claims, and what happens to the cache beneath a
+            changing prompt.
           </p>
         </header>
 

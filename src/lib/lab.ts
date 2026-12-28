@@ -77,6 +77,27 @@ export const PROGRAMS: Program[] = [
       },
     ],
   },
+  
+  {
+    id: '04',
+    slug: 'prefix-cache-attribution',
+    title: 'Prompt-cache attribution in agent histories',
+    status: 'PUBLISHED',
+    lead: 'When two changes in a transcript both break the prefix cache, which one is doing the damage?',
+    summary:
+      'A four-arm replay holds decoded argument values and document payload bytes fixed while reordering an earlier tool schema, a later historical call, or both. The predicted masking reproduces in a local CPU engine; two archived coding corpora show no late call exposure, while 8 of 96 retrieval traces show strict masking. The study met its mechanism gate and missed its archive exposure gate.',
+    approach: [
+      'Keep the payload fixed and vary one serialization decision per arm.',
+      'Pair offline token-ID predictions with physical cache counters from a loopback engine.',
+      'Report the null primary result and the exposure gate that was not met.',
+    ],
+    outputs: [
+      {
+        label: 'Same Call, Colder Cache — paper (v2, Dec 2026)',
+        href: '/blog/same-call-colder-cache',
+      },
+    ],
+  },
 ];
 
 export type Publication = {
@@ -94,6 +115,28 @@ export type Publication = {
 };
 
 export const PUBLICATIONS: Publication[] = [
+  {
+    slug: 'same-call-colder-cache',
+    title: 'Same Call, Colder Cache: paired diagnosis of masked prompt-cache loss in agent histories',
+    authors: 'Hadal Research',
+    date: '2026-12-17',
+    displayDate: '17 DECEMBER 2026',
+    version: 'v2',
+    venue: 'PREPRINT · NOT PEER REVIEWED',
+    status: 'PUBLISHED',
+    abstract:
+      'When an earlier change already breaks a prompt’s exact token prefix, a second change later in the transcript can appear harmless in an aggregate cache metric. We test a paired diagnostic for tool-using agents: preserve both representations, reorder a tool schema only, reorder a historical call only, and reorder both. Decoded argument values and document payload bytes stay fixed. The predicted masking is reproduced in a local CPU inference engine. In the planned benchmark replay, the selected call arguments in both coding-agent collections were already sorted; re-sorting them caused no additional call loss. An exploratory reversal control shows the archive replay was sensitive to reordered calls. In a separate retrieval archive, eight of 96 selected traces exhibit strict masking under the applied sorting intervention across all three templates. The result is a replay method for diagnosing masked loss, with a negative finding about what two archived datasets can tell us. It does not estimate the frequency or cost of these rewrites in production.',
+    bibtex:
+      '@misc{hadalresearch2026samecall, title = {Same Call, Colder Cache: paired diagnosis of masked prompt-cache loss in agent histories}, author = {Hadal Research}, year = {2026}, note = {Preprint, v2. Not peer reviewed.}, url = {https://hadal.run/blog/same-call-colder-cache}}',
+    links: [
+      { label: 'Read on the blog', href: '/blog/same-call-colder-cache' },
+      { label: 'Paper (PDF)', href: '/papers/same-call-colder-cache.pdf' },
+      {
+        label: 'Code & reproduction bundle',
+        href: '/papers/same-call-colder-cache-reproduction.zip',
+      },
+    ],
+  },
   {
     slug: 'one-slot',
     title: 'One Slot Is All You Need: structural protection in tiny KV caches',

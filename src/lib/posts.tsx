@@ -31,14 +31,12 @@ function Table({
 }: {
   head: string[];
   rows: string[][];
-  caption: string;
+  caption?: string;
 }) {
   return (
-    <figure className={`mt-8 ${head.length > 3 ? 'lg:-mx-16 xl:-mx-24' : ''}`}>
+    <figure className="mt-8">
       <div className="paper-table-wrap">
-        <table
-          className={`paper-table text-left ${head.length > 3 ? 'min-w-[660px]' : 'min-w-[300px]'}`}
-        >
+        <table className="paper-table text-left">
           <thead>
             <tr>
               {head.map((h) => (
@@ -64,12 +62,134 @@ function Table({
           </tbody>
         </table>
       </div>
-      <figcaption className="doc-caption">{caption}</figcaption>
+      {caption ? <figcaption className="doc-caption">{caption}</figcaption> : null}
     </figure>
   );
 }
 
 export const POSTS: Post[] = [
+  {
+    slug: 'same-call-colder-cache',
+    title: 'Same Call, Colder Cache',
+    kind: 'PAPER',
+    date: '2026-12-17',
+    displayDate: '17 December 2026',
+    authors: 'Hadal Research',
+    readingTime: '12 min',
+    summary:
+      'A paired four-arm replay that separates an early tool-schema rewrite from a later call rewrite in the same transcript. The predicted masking reproduces in a local CPU engine; two coding archives had no late exposure, while 8 of 96 retrieval traces showed strict masking.',
+    tags: ['Prompt cache', 'Tool calls', 'Replay', 'Negative result'],
+    links: [
+      { label: 'Paper (PDF)', href: '/papers/same-call-colder-cache.pdf' },
+      {
+        label: 'Code & reproduction bundle',
+        href: '/papers/same-call-colder-cache-reproduction.zip',
+      },
+    ],
+    body: (
+<>
+        <p className={LEAD}>Paired diagnosis of masked prompt-cache loss in agent histories</p>
+        <p className={NOTE}><strong>Preprint draft v2. Not peer reviewed.</strong> The companion archive contains the analysis plan, code, derived records and proofreading log.</p>
+        <h2 className={H2}>Abstract</h2>
+        <p className={P}>When an earlier change already breaks a prompt's exact token prefix, a second change later in the transcript can appear harmless in an aggregate cache metric. We test a paired diagnostic for tool-using agents: preserve both representations, reorder a tool schema only, reorder a historical call only, and reorder both. Decoded argument values and document payload bytes stay fixed. The predicted masking is reproduced in a local CPU inference engine. In the planned benchmark replay, the selected call arguments in both coding-agent collections were already sorted; re-sorting them caused no additional call loss. An exploratory reversal control shows the archive replay was sensitive to reordered calls. In a separate retrieval archive, eight of 96 selected traces exhibit strict masking under the applied sorting intervention across all three templates. The result is a replay method for diagnosing masked loss, with a negative finding about what two archived datasets can tell us. It does not estimate the frequency or cost of these rewrites in production.</p>
+        <h2 className={H2}>1. Introduction</h2>
+        <p className={P}>Inference servers can reuse the attention state for the unchanged beginning of a prompt. An exact-prefix cache cannot reuse an otherwise identical suffix past the first mismatch. A serving system with an additional non-prefix mechanism may recover some of that suffix. An agent system may introduce more than one break: a router may re-encode a tool definition near the beginning of a prompt, and an adapter may re-encode a historical tool call later. The decoded objects can remain equal while the rendered token stream changes.</p>
+        <p className={P}>An operator may see no improvement after fixing the adapter. That is consistent with the adapter doing nothing, but also with its effect being hidden by an earlier change. These cases imply different actions: in the latter, fixing the router alone still leaves loss at the later call. We use the same transcript to measure both isolated changes and their combination. The contribution is the paired attribution procedure, its engine validation, and an archive sensitivity audit. Neither the first-divergence property of prefix caches nor the existence of normalization-induced cache loss is a new claim.</p>
+        <h2 className={H2}>2. Related work and novelty boundary</h2>
+        <p className={P}><a href="https://arxiv.org/html/2612.11419v1" target="_blank" rel="noreferrer">Malvankar and Castro, <em>Residency Is Not Enough</em></a> distinguish history rewrites from eviction on production and benchmark traces. They test tool-schema canonicalization, document JSON re-encoding and reasoning-block removal, and recommend stage-level rendered-prompt checks. <a href="https://data.agentic-system.org/pdf/paper/from-requests-to-sessions.pdf" target="_blank" rel="noreferrer">Nixon et al., <em>From Requests to Sessions</em></a> characterize production agent sessions and explicitly identify re-serialization as an avoidable source of fresh prefill (Section 6.2). Their workload evidence addresses a different question from our paired intervention.</p>
+        <p className={P}><a href="https://github.com/youssofal/MTPLX/issues/691" target="_blank" rel="noreferrer">MTPLX issue #691</a> already reports that normalizing historical tool-call arguments can break session-cache reuse. <a href="https://www.hadal.run/papers/framing-newlines.pdf?v=2" target="_blank" rel="noreferrer"><em>Framing Newlines</em></a> shows that parsers can alter file contents with the intended call held fixed. Here the tool payload is held unchanged and the readout is prefix reuse. <a href="https://nvidia.github.io/TensorRT-LLM/features/prefix-tokenization-cache.html" target="_blank" rel="noreferrer">TensorRT-LLM's prefix-tokenization cache</a> addresses tokenizer seams; <a href="https://arxiv.org/abs/2612.19499" target="_blank" rel="noreferrer"><em>Portal</em></a> keeps prompts reusable during deliberate changes to context visibility. Hadal's <a href="https://www.hadal.run/papers/one-slot-tiny-kv-cache.pdf" target="_blank" rel="noreferrer">tiny-cache study</a> instead varies which tokens remain inside a fixed-capacity cache.</p>
+        <p className={P}>In the papers, implementation documentation and issues inspected, we did not find a matching four-arm tool-history diagnosis reporting both masked loss and a matched physical cache readout. This statement is limited to the literature scan, not a claim of priority. We searched arXiv, OpenReview, relevant publication references, and documentation or issues for vLLM, llama.cpp, llm-d, NVIDIA and MTPLX. Generic streaming-vs-batch parser parity and broad prompt stabilization are already studied and are not claims of this draft.</p>
+        <h2 className={H2}>3. Design</h2>
+        <h3 className={H3}>3.1 Four counterfactuals</h3>
+        <p className={P}>Let P be the previous token sequence and R the resumed sequence. Let L(P,R) be the length of their longest common token-ID prefix. The arms are 00 (unchanged), 10 (early schema only), 01 (later call only) and 11 (both). We define signed additional loss D(r) as L(P, R00) minus L(P, Rr). It counts the number of previously eligible prefix tokens removed relative to the unchanged continuation. Negative values, if any, signify increased alignment; they are not silently clipped.</p>
+        <p className={P}>We call the later loss <strong>strictly masked</strong> when D(01) is positive and D(11) equals D(10). Fixing the call alone then has zero visible benefit while the earlier rewrite remains. Fixing the earlier rewrite exposes D(01) as the remaining loss. If two changes have distinct first mismatch locations and their combination preserves the earlier mismatch, this property follows from exact prefix matching. It does not cover changes that interact, cancel, or alter an earlier template boundary; the audit measures the observed equality.</p>
+        <p className={P}>For example, suppose a baseline reuses 258 tokens, schema-only 89, call-only 202, and both 89. Both versus schema-only shows zero difference. Yet the call independently loses 56 tokens. Section 4 gives the exact engine readout for this case.</p>
+        <h3 className={H3}>3.2 Interventions and controls</h3>
+        <p className={P}>The primary archive intervention uses Go 1.25.5 to decode a single map into raw JSON values and marshal it, sorting that map's keys. We apply it either to the selected tool schema's property map or to the selected past tool call's argument map. We check decoded value equality; array order and payload string bytes stay fixed. No archived tool is executed. Model behavior need not be invariant to an order change, so the proposed repair is to preserve the original ordering, not impose a universal canonical order.</p>
+        <p className={P}>Identity copying and transport-level Unicode escaping followed by decoding are negative controls. Both must produce the exact baseline resumed token sequence. After observing a null in the primary archive test, we added a deliberate map-reversal positive control on the same selected histories. Its purpose is to check sensitivity on stored message shapes, not to assert that any source system performed the reversal.</p>
+        <h3 className={H3}>3.3 Archive replay</h3>
+        <p className={P}>The local analysis plan fixed eight 12-row windows from each of <a href="https://huggingface.co/datasets/asaverren/openhands-train-ready/tree/9d3626b77638869a418ae876d6f30769452a46e8" target="_blank" rel="noreferrer">OpenHands Train Ready</a> and <a href="https://huggingface.co/datasets/nvidia/SWE-Hero-openhands-trajectories/tree/150bc119e52c647216fce285fd801f16b6fd745b" target="_blank" rel="noreferrer">NVIDIA SWE-Hero OpenHands trajectories</a>. Both are public benchmark-agent archives, not live production traffic. The target was the earliest eligible read-only editor view with at least two named arguments, a matching tool definition and a following archived tool result. The cached boundary ended at the first later tool result at least four message positions after the target and immediately before an assistant turn. The following archived assistant turn supplied the continuation. We kept at most one trajectory per repository per collection. A 12,000-token cap on every arm under all three templates kept the selected sample constant across those templates. Selection did not depend on whether sorting changed the map order.</p>
+        <p className={P}>The replay uses the released chat templates and tokenizers for <a href="https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca" target="_blank" rel="noreferrer">Qwen3-0.6B</a>, <a href="https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17" target="_blank" rel="noreferrer">Qwen3.5-0.8B</a> and <a href="https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct/tree/b9d816ab510f9a28dca37cb182e9da8b0226e13c" target="_blank" rel="noreferrer">LFM2.5-1.2B-Instruct</a>, with generation-span markers used only as annotations and JSON rendered in original key order. This applies three template representations to the archived histories; it is not an observation of three original serving stacks. The SWE-Hero row endpoint did not return the planned sample, so we read the same row windows from its revision-pinned Parquet shards. The reproduction bundle records the deviation and checksums.</p>
+        <h3 className={H3}>3.4 Local serving validation</h3>
+        <p className={P}>We ran <a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13373" target="_blank" rel="noreferrer">llama.cpp b13373</a> with the public <a href="https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/tree/23749fefcc72300e3a2ad315e1317431b06b590a" target="_blank" rel="noreferrer">Qwen3-0.6B Q8 checkpoint</a> on CPU (six compute threads, a 12,288-token slot). The engine validation covers synthetic fixtures, a subset from Train Ready and the targeted retrieval subset; we did not measure SWE-Hero live in the engine. The client feeds offline rendered token IDs to one loopback slot, primes it with the same previous prompt before every arm, and measures the engine's timing fields <strong>cache_n</strong> (reused tokens) and <strong>prompt_n</strong> (newly evaluated tokens). The fields must sum to the prompt length. Disk/RAM prompt swapping and non-prefix chunk shifting are disabled. The active slot's ordinary exact-prefix reuse remains enabled. We validate a cold cache and ordinary warm append; an identical prompt sometimes has its last token recalculated. This is an engine-level check with direct token IDs, not an end-to-end evaluation of deployed agent adapters.</p>
+        <h2 className={H2}>4. Results</h2>
+        <h3 className={H3}>4.1 The primary coding-archive test was null for call-only sorting</h3>
+        <p className={P}>We screened 96 rows per collection. OpenHands Train Ready contributed 56 traces (32 over the cap, eight duplicate-repository exclusions). SWE-Hero contributed seven (six over the cap and 83 duplicate-repository exclusions within the sampled windows). The selected cohorts shared 1 recorded repository identifier across collections. Distinct recorded identifiers need not indicate distinct projects. For every template, all 63 targeted argument maps were already sorted and the call-only arm caused zero additional loss. Schema sorting was also inert in Train Ready, whereas in SWE-Hero it changed all seven selected tool schemas. The absence of extra loss in the combined arm for these coding traces is not evidence of strict masking: the late intervention had no exposure.</p>
+        <Table
+          head={['Coding archive', 'Traces', 'Call sorting changed prefix', 'Schema-only median loss: Qwen3', 'Qwen3.5', 'LFM2.5']}
+          rows={[
+            ['OpenHands Train Ready', '56', '0', '0', '0', '0'],
+            ['NVIDIA SWE-Hero', '7', '0', '4,730', '6,694', '5,365'],
+          ]}
+          caption=""
+        />
+        <p className={P}>To rule out the row viewer as the immediate cause of the Train Ready null, we matched all 56 retained row identities to the publisher's same-revision JSONL export. Neither target argument order nor target schema property order differed in any of the matched rows. This validates the two stored representations against one another. It does not recover the model's originally emitted ordering.</p>
+        <h3 className={H3}>4.2 Reversal restores sensitivity on the same archived histories</h3>
+        <Table
+          head={['Template', 'Coding traces', 'Median call-only loss (tokens)', 'Strictly masked']}
+          rows={[
+            ['Qwen3', '63', '2,151', '63'],
+            ['Qwen3.5', '63', '2,236', '63'],
+            ['LFM2.5', '63', '2,290', '63'],
+          ]}
+          caption=""
+        />
+        <p className={P}>These are deliberately reordered controls, not observed changes in deployment. The positive controls rule out a simple explanation for the null: these same transcript shapes and templates can register call-order changes when order actually varies. The effect sizes depend on where the call occurs; they are not general savings estimates.</p>
+        <h3 className={H3}>4.3 A separate retrieval-trace check found active exposure</h3>
+        <p className={P}>In an exploratory check added after the primary null, we used the first 96 eligible web-search traces from <a href="https://huggingface.co/datasets/Motif-Technologies/agenttracer-tooluse/tree/a28e006c241595b3c922abab5e712b1c331c144f" target="_blank" rel="noreferrer">Motif AgentTracer Tool Use</a>, selecting earlier multi-argument retrieval calls with the same later tool-to-assistant boundary rule. URLs and tool results were replayed only as tokens; no site in the dataset was visited. For eight traces, sorting a call changed the archived argument order. In those eight, the earlier schema rewrite masked the later call loss in every template. This is actual variation in an archived workload under an applied intervention, not an observation that a live router made both changes or a rate estimate for coding agents.</p>
+        <Table
+          head={['Template', 'Retrieval traces', 'Call-only loss ≥64 tokens', 'Strictly masked']}
+          rows={[
+            ['Qwen3', '96', '8', '8'],
+            ['Qwen3.5', '96', '8', '8'],
+            ['LFM2.5', '96', '8', '8'],
+          ]}
+          caption=""
+        />
+        <h3 className={H3}>4.4 A CPU engine measures the same breaks</h3>
+        <Table
+          head={['Arm: synthetic-00', 'Reused', 'Newly evaluated', 'Total prompt tokens']}
+          rows={[
+            ['base', '258', '28', '286'],
+            ['schema', '89', '197', '286'],
+            ['call', '202', '83', '285'],
+            ['both', '89', '196', '285'],
+          ]}
+          caption=""
+        />
+        <p className={P}>The two variants that contain the later rewrite can have a slightly different total token length. For that reason the 56-token call-only loss is the difference in <strong>reused</strong> tokens (258 minus 202), not the difference in newly evaluated tokens (83 minus 28). Fixing only the later rewrite leaves reuse at 89; after fixing the earlier rewrite, 202 tokens are reusable and the remaining 56-token loss becomes visible.</p>
+        <Table
+          head={['Engine cohort', 'Measured requests', 'Exactly predicted', 'Complete cases', 'Masked cases']}
+          rows={[
+            ['Synthetic', '27', '27', '4', '3'],
+            ['Coding archive, sorted inputs', '31', '31', '5', '0'],
+            ['Retrieval archive, targeted subset', '35', '35', '6', '4'],
+          ]}
+          caption=""
+        />
+        <p className={P}>Requests in the engine audit include repeats and controls, and are not independent observations. The targeted retrieval subset contains the first four active call-loss cases and the first two zero-loss cases in sample order. It is intentionally enriched and does not estimate prevalence. Case counts use only the first run per case, with all four arms required. The two repeat runs of the first synthetic case also showed masking. The first controlled synthetic case includes an explicit cold request (zero reused tokens) and both negative controls (258 reused tokens each). Reported timings are not used for a latency claim.</p>
+        <h2 className={H2}>5. Practical implications</h2>
+        <p className={P}><strong>Audit earlier and later changes separately.</strong> Compare the parsed object, rendered text, and token IDs at each stage. Given an unchanged request and a mismatching resumed request, a hash can identify a change but does not quantify how much cache reuse a repair would recover. The four-arm replay distinguishes an inert transformation from one whose loss becomes visible only after a different stage is fixed.</p>
+        <p className={P}><strong>Measure exposure before interpreting a zero.</strong> Testing key sorting on already sorted data cannot measure the cost of sorting unordered inputs. A deliberate perturbation can establish instrument sensitivity, but it cannot substitute for traces showing real deployment behavior. A useful capture records the original wire representation or emitted token IDs alongside parsed arguments, then records serializer, template and runtime versions. This also separates changes at a tokenizer seam from object-order changes.</p>
+        <p className={P}>A maintainer can add a small CI check: preserve a fixed prior prompt, replay the four arms, flag the first mismatching token, and verify unchanged and cold-cache controls. To predict actual saved work, also check which prefix was resident, whether reuse is block-rounded, and whether the engine can reuse noncontiguous segments.</p>
+        <h2 className={H2}>6. Limitations and publication decision</h2>
+        <p className={P}>The two planned coding corpora share an agent family and related benchmark sources. Their windows are convenience samples, repository de-duplication is by collection, and our selected calls are narrow. We do not have original model-emitted token arrays for those archived calls. We held decoded values fixed; whether a model treats two serialized orders identically is a separate question. We report no model-quality comparisons, observed production prevalence, discounts, cloud costs or latency speedups.</p>
+        <p className={P}>The engine test validates the mechanism for resident exact-prefix state in one runtime. It does not cover proprietary providers, non-prefix reuse engines, or project-wide production savings. The analysis plan required each coding collection to show at least 10% of eligible transitions with at least 64 additional lost tokens from sorting the call under a common template, archival masking in both collections, and at least one matched runtime result. The archive exposure gate was not met. We scope this as a diagnostic-methods and negative-result preprint. A quantified production claim requires pre- and post-serialization traces from a deployed system, independent runtime validation, and a prospectively defined workload.</p>
+        <h2 className={H2}>7. Reproduction and attribution</h2>
+        <p className={P}>The companion bundle includes the study plan, replay and data-fetch scripts, pinned revisions, aggregate and case-level derived metrics, engine counters, integrity receipts, and a synthetic fixture. It excludes copied archive contents, original tool payloads, private data, and model weights. No paid model API or rented GPU was used. The offline replay required no model inference. The archived data and checkpoints remain attributed to their original publishers. AI assistance was used in literature review, implementation, verification and drafting.</p>
+        <h2 className={H2}>References</h2>
+        <ol>
+          <li>Malvankar, A. and Castro, P. (2026). <a href="https://arxiv.org/html/2612.11419v1" target="_blank" rel="noreferrer">Residency Is Not Enough: Where Agent Prompts Lose the Prefix Cache, and What the Serving Layer Can Recover</a>. arXiv:2612.11419.</li>
+          <li>Nixon, W., Tian, M., Zheng, Y., Gunawi, H. S. and Yang, J. (2026). <a href="https://data.agentic-system.org/pdf/paper/from-requests-to-sessions.pdf" target="_blank" rel="noreferrer">From Requests to Sessions: A Large-Scale Characterization of Human-Driven Agentic Workloads</a>.</li>
+          <li>MTPLX (2026). <a href="https://github.com/youssofal/MTPLX/issues/691" target="_blank" rel="noreferrer">Issue #691: Tool-call argument normalization and session reuse</a>.</li>
+          <li>Kyssta (2026). <a href="https://www.hadal.run/papers/framing-newlines.pdf?v=2" target="_blank" rel="noreferrer">Framing Newlines</a>. Hadal Research.</li>
+          <li>NVIDIA. <a href="https://nvidia.github.io/TensorRT-LLM/features/prefix-tokenization-cache.html" target="_blank" rel="noreferrer">TensorRT-LLM prefix-tokenization cache</a>. Implementation documentation.</li>
+          <li><a href="https://arxiv.org/abs/2612.19499" target="_blank" rel="noreferrer">Just Redefine the Portal: Freeing Agent Context Management from Prefix-Cache Awareness</a> (2026). arXiv:2612.19499.</li>
+          <li>Kyssta (2026). <a href="https://www.hadal.run/papers/one-slot-tiny-kv-cache.pdf" target="_blank" rel="noreferrer">One Slot Is All You Need</a>. Hadal Research.</li>
+        </ol>
+      </>
+    ),
+  },
   {
     slug: 'one-slot',
     title: 'One slot is all you need: structural protection in tiny KV caches',
