@@ -13,11 +13,16 @@ const links = [
 export default function Navigation() {
   const pathname = usePathname();
   return (
-    <nav className="site-nav">
+    <nav className="site-nav" aria-label="Site">
       {links.map((l) => {
         const active = pathname === l.href || pathname.startsWith(`${l.href}/`);
         return (
-          <Link key={l.href} href={l.href} className="nav-link" aria-current={active ? 'page' : undefined}>
+          <Link
+            key={l.href}
+            href={l.href}
+            className="nav-link"
+            aria-current={active ? 'page' : undefined}
+          >
             {l.label}
           </Link>
         );
@@ -28,7 +33,7 @@ export default function Navigation() {
         rel="noreferrer"
         className="nav-link"
       >
-        GitHub ↗
+        GitHub
       </a>
     </nav>
   );

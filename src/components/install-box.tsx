@@ -5,7 +5,7 @@ import { useState } from 'react';
 const TABS = [
   {
     id: 'unix',
-    label: 'Linux / macOS',
+    label: 'Linux and macOS',
     command: 'curl -fsSL https://www.hadal.run/install.sh | sh',
   },
   {
@@ -33,37 +33,46 @@ export default function InstallBox() {
   };
 
   return (
-    <div className="install">
-      <div className="install-tabs" role="tablist" aria-label="Install platform">
-        {TABS.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            aria-selected={tab === t.id}
-            className={`install-tab${tab === t.id ? ' is-active' : ''}`}
-            onClick={() => {
-              setTab(t.id);
-              setCopied(false);
-            }}
-          >
-            {t.label}
-          </button>
-        ))}
-        <span className="install-direct">
-          script: <a href={`/${tab === 'unix' ? 'install.sh' : 'install.ps1'}`}>{tab === 'unix' ? 'install.sh' : 'install.ps1'}</a>
-        </span>
+    <div className="install-box">
+      <div className="install-head">
+        <div className="install-tabs" role="tablist" aria-label="Install platform">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={tab === t.id}
+              className={`install-tab${tab === t.id ? ' is-active' : ''}`}
+              onClick={() => {
+                setTab(t.id);
+                setCopied(false);
+              }}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <a
+          className="install-script"
+          href={`/${tab === 'unix' ? 'install.sh' : 'install.ps1'}`}
+        >
+          Read {tab === 'unix' ? 'install.sh' : 'install.ps1'}
+        </a>
       </div>
       <div className="install-row">
-        <span className="install-prompt" aria-hidden="true">$</span>
-        <code className="install-cmd">{current.command}</code>
+        <div className="install-command">
+          <span className="install-prompt" aria-hidden="true">
+            $
+          </span>
+          <code className="install-cmd">{current.command}</code>
+        </div>
         <button type="button" className="install-copy" onClick={copy} aria-live="polite">
-          {copied ? 'Copied ✓' : 'Copy'}
+          {copied ? 'Copied' : 'Copy'}
         </button>
       </div>
       <p className="install-note">
-        Installs the latest release to <code>~/.local/bin/hadal</code>, verifies its SHA-256,
-        and needs no sudo. No Node, Python, or browser required at runtime.
+        Installs to <code>~/.local/bin/hadal</code>, verifies its SHA-256 and needs no sudo.
+        No runtime dependencies.
       </p>
     </div>
   );

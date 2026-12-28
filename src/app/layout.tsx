@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navigation from '@/components/navigation';
+import { GeistSans } from 'geist/font/sans';
+import { GeistMono } from 'geist/font/mono';
 import './fonts.css';
 import './globals.css';
 
@@ -21,30 +23,33 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>
-        <div className="sheet">
+        <div className="site-shell">
           <header className="site-head">
-            <Link href="/" className="wordmark">Hadal</Link>
+            <Link href="/" className="wordmark">
+              Hadal
+              <span className="wordmark-version">v0.2.0</span>
+            </Link>
             <Navigation />
           </header>
         </div>
 
-        {children}
+        <div className="site-main">{children}</div>
 
-        <div className="sheet">
-          <footer className="site-foot">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <span>© {new Date().getFullYear()} Hadal</span>
-              <span className="flex flex-wrap gap-4">
-                <a href="https://github.com/okyssta/hadal" target="_blank" rel="noreferrer">GitHub</a>
-                <Link href="/publications">Publications</Link>
-                <Link href="/privacy">Privacy</Link>
-                <Link href="/terms">Terms</Link>
-              </span>
-            </div>
-          </footer>
-        </div>
+        <footer className="site-foot">
+          <div className="site-shell foot-row">
+            <span>© {new Date().getFullYear()} Hadal. A single Rust binary for your terminal.</span>
+            <span className="foot-links">
+              <a href="https://github.com/okyssta/hadal" target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+              <Link href="/publications">Publications</Link>
+              <Link href="/privacy">Privacy</Link>
+              <Link href="/terms">Terms</Link>
+            </span>
+          </div>
+        </footer>
       </body>
     </html>
   );

@@ -8,12 +8,17 @@
  * reading, Space Mono for anything that behaves like instrumentation.
  */
 :root {
-  --paper: #faf7f0;
-  --ink: #16181d;
-  --muted: #6c6862;
-  --hair: #e3dccb;
-  --accent: #1c5d5a;
-  --mark: #f1e7ce;
+  --paper: #f0f1ed;
+  --ink: #0e1110;
+  --muted: #58615c;
+  --hair: #c7ccc5;
+  --rule: #c7ccc5;
+  --accent: #7a5c00;
+  --mark: #f8e6a0;
+  --signal: #f5c518;
+  --terminal: #0f1211;
+  --on-dark: #eef0e9;
+  --on-dark-muted: #a7b0aa;
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --display: "Fraunces", Georgia, serif;
   --mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -479,4 +484,143 @@ a:hover, .link:hover { color: var(--accent); text-decoration-color: var(--accent
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ------------------------------------------------- shared chrome refresh */
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.site-main { flex: 1; }
+
+.site-shell {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+  box-sizing: border-box;
+}
+@media (min-width: 768px) {
+  .site-shell { padding-left: 40px; padding-right: 40px; }
+}
+
+.site-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-variation-settings: normal;
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  color: var(--ink);
+}
+.wordmark:hover { color: var(--ink); }
+.wordmark-version {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 22px;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+.nav-link {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.nav-link::after { display: none; }
+.nav-link:hover,
+.nav-link[aria-current='page'] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.site-foot {
+  margin-top: 0;
+  padding: 26px 0 30px;
+  background: var(--ink);
+  color: var(--on-dark);
+  border-top: 0;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+.site-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--on-dark);
+  text-decoration: underline;
+  text-decoration-color: #3a443e;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    text-decoration-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.site-foot a:hover {
+  color: var(--signal);
+  text-decoration-color: var(--signal);
+}
+.site-foot :focus-visible {
+  outline-color: var(--signal);
+}
+@media (max-width: 767px) {
+  .site-foot a { min-height: 44px; }
+  .site-nav { gap: 0 14px; }
+  .nav-link { font-size: 13.5px; }
 }
