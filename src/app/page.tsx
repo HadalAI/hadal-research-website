@@ -76,8 +76,8 @@ export default function HomePage() {
           <p className="hero-lede">
             Hadal is a fast, local-first coding agent that lives in your terminal. A single Rust
             binary with a pufferfish mascot, a <span className="hero-nowrap">full-screen TUI</span>, a
-            CLI, 313 providers and 3,544 models. No desktop app, no browser tab, no runtime to
-            babysit.
+            CLI, and room for any model you already use. No desktop app, no browser tab, no runtime
+            to babysit.
           </p>
           <div className="hero-install">
             <InstallBox />
@@ -85,7 +85,7 @@ export default function HomePage() {
           <p className="hero-meta">
             <span className="hero-meta-fact">Rust</span>
             <span className="hero-meta-fact">Apache-2.0</span>
-            <span className="hero-meta-fact">v0.2.0</span>
+            <span className="hero-meta-fact">v0.3.1</span>
             <a href="https://github.com/okyssta/hadal" target="_blank" rel="noreferrer">
               Source on GitHub
             </a>
@@ -105,49 +105,23 @@ export default function HomePage() {
             palette, live token and cache meters, and clickable approval modes.
           </p>
 
-          <div className="terminal" role="img" aria-label="Illustrative Hadal TUI session">
-            <div className="terminal-bar">
-              <span className="terminal-name">hadal</span>
-              <span>openrouter/anthropic/claude-sonnet-4.5</span>
-              <span>New chat</span>
-              <span className="terminal-bar-meta">ready</span>
-            </div>
-            <div className="terminal-body">
-              <div className="terminal-line">
-                <span className="t-signal">›</span> fix the flaky auth test and explain the change
-              </div>
-              <div className="terminal-line t-dim">
-                thinking: reading the auth test and credential store
-              </div>
-              <div className="terminal-line">
-                <span className="t-signal">[tool]</span> read_file{' '}
-                {'{"path":"crates/hadal-cli/src/tui.rs"}'}
-              </div>
-              <div className="terminal-line t-dim">[read_file 4ms] ok</div>
-              <div className="terminal-line">
-                <span className="t-signal">[tool]</span> edit_file{' '}
-                {'{"path":"crates/hadal-cli/src/tui.rs"}'}
-              </div>
-              <div className="terminal-line terminal-ask">
-                approve? edit_file [y/N] y
-              </div>
-              <div className="terminal-line t-dim">[edit_file 7ms] patched 1 hunk</div>
-              <div className="terminal-line terminal-answer">
-                Fixed the stale token check and added a regression test. The session kept the
-                prefix cache warm; 2,184 tokens in, 412 out.
-              </div>
-            </div>
-            <div className="terminal-foot">
-              <span>ready</span>
-              <span>cache 68%</span>
-              <span>94 tok/s</span>
-              <span>R34%</span>
-              <span className="terminal-mode">Always Ask</span>
-            </div>
-          </div>
-          <p className="terminal-caption">
-            Illustrative session with example values. The layout follows terminal size and theme.
-          </p>
+          <figure className="tui-figure">
+            <a href="/tui-preview.png" target="_blank" rel="noreferrer" className="tui-link">
+              <img
+                src="/tui-preview.png"
+                alt="The Hadal TUI: header, transcript with a user request, a collapsed thinking line, read_file and edit_file tool calls, an answer, composer and status bar."
+                width={2240}
+                height={1280}
+                className="tui-shot"
+              />
+            </a>
+            <figcaption className="terminal-caption">
+              Captured from the Hadal 0.3.1 TUI at 118 × 30 cells; example session.{' '}
+              <a href="/tui-preview.png" target="_blank" rel="noreferrer">
+                Open full size
+              </a>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -171,24 +145,12 @@ export default function HomePage() {
       <section className="home-section">
         <div className="home-shell">
           <h2 className="section-heading">Bring your own model.</h2>
-          <div className="providers-grid">
-            <p className="providers-copy">
-              OpenAI, Anthropic, Gemini, Responses/Codex, OpenRouter, CommandCode, DeepSeek, Groq,
-              local Ollama and vLLM, plus any OpenAI-compatible endpoint. Connect with{' '}
-              <code>/connect</code> or <code>hadal auth</code> and switch live in{' '}
-              <code>/models</code>.
-            </p>
-            <div className="provider-counts">
-              <div className="count-item">
-                <span className="count-value">313</span>
-                <span className="count-label">providers</span>
-              </div>
-              <div className="count-item">
-                <span className="count-value">3,544</span>
-                <span className="count-label">models</span>
-              </div>
-            </div>
-          </div>
+          <p className="providers-copy">
+            OpenAI, Anthropic, Gemini, Responses/Codex, OpenRouter, CommandCode, DeepSeek, Groq,
+            local Ollama and vLLM, plus any OpenAI-compatible endpoint. Connect with{' '}
+            <code>/connect</code> or <code>hadal auth</code> and switch live in{' '}
+            <code>/models</code>.
+          </p>
           <p className="security-note">
             Bring your own key or existing subscription. Credentials stay local in{' '}
             <code>~/.hadal/auth.json</code> with mode 0600; provider wire formats cover OpenAI,

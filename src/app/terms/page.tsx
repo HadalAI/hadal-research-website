@@ -11,20 +11,19 @@ export const metadata = { title: 'Terms' };
 
 export default function TermsPage() {
   return (
-    <main className="sheet">
-      <section className="row pt-10 pb-0">
-        <div className="hang">Legal</div>
-        <div>
-          <h1 className="page-title">Terms of Use</h1>
-          <p className="meta mt-4 mb-0">Last updated 9 November 2026</p>
-        </div>
-      </section>
-      {SECTIONS.map(([title, body]) => (
-        <section key={title} className="row mt-10">
-          <div className="hang">{title}</div>
-          <p className="muted m-0">{body}</p>
-        </section>
-      ))}
+    <main className="doc-main">
+      <div className="site-shell">
+        <header className="doc-head">
+          <h1 className="doc-title">Terms of Use</h1>
+          <p className="doc-meta">Last updated 9 November 2026</p>
+        </header>
+        {SECTIONS.map(([title, body]) => (
+          <section key={title} className="doc-section">
+            <p className="doc-section-label">{title}</p>
+            <p className="doc-section-body">{body}</p>
+          </section>
+        ))}
+      </div>
     </main>
   );
 }

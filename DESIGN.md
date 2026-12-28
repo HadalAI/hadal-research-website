@@ -76,7 +76,7 @@ Why Geist: an engineering sans + its own mono superfamily already in the project
 ## Missing from the client
 
 - No real TUI screenshot image was supplied; the terminal transcript is an illustrative HTML rendering with example values, labelled as such.
-- No release date or changelog copy for the homepage hero; version label stays `v0.2.0` from the existing page.
+- No release date or changelog copy for the homepage hero; version label stays `v0.3.1` from the existing page.
 
 ## Corrections
 

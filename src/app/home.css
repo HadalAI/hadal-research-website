@@ -744,3 +744,27 @@
     margin-left: auto;
   }
 }
+
+.tui-figure {
+  margin: 32px 0 0;
+}
+.tui-link {
+  display: block;
+}
+.tui-link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.tui-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ink);
+}
+@media (max-width: 767px) {
+  .tui-figure .terminal-caption a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}

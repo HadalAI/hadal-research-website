@@ -7,6 +7,7 @@ const links = [
   { href: '/models/qori-1', label: 'Qori 1' },
   { href: '/models/qori-ocr', label: 'Qori-OCR' },
   { href: '/publications', label: 'Publications' },
+  { href: '/research', label: 'Research' },
   { href: '/blog', label: 'Notes' },
 ];
 

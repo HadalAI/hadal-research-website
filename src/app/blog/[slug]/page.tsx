@@ -2,10 +2,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { POSTS, postBySlug } from '@/lib/posts';
+import { formatDate } from '@/lib/format';
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() { return POSTS.map((p) => ({ slug: p.slug })); }
+export function generateStaticParams() {
+  return POSTS.map((p) => ({ slug: p.slug }));
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -20,53 +23,67 @@ export default async function BlogPost({ params }: Props) {
   if (!post) notFound();
 
   return (
-    <main className="sheet">
-      <section className="row pt-12">
-        <div className="hang">{post.kind}<br />{post.displayDate}<br />{post.readingTime}</div>
-        <div>
-          <p className="meta m-0 mb-4"><Link href="/blog">← Notes</Link></p>
-          <h1 className="page-title max-w-[36rem]">{post.title}</h1>
-          <p className="meta mt-5 mb-1">{post.authors}</p>
-          <p className="kicker m-0">{post.tags.join(' · ')}</p>
+    <main className="doc-main">
+      <div className="site-shell">
+        <header className="doc-head">
+          <Link href="/blog" className="doc-back">
+            Notes
+          </Link>
+          <h1 className="doc-title compact">{post.title}</h1>
+          <p className="doc-meta">
+            <span>{post.authors}</span>
+            <span>{formatDate(post.date)}</span>
+            <span>{post.kind === 'PAPER' ? 'Paper' : 'Lab note'}, {post.readingTime}</span>
+          </p>
+          <p className="doc-meta">{post.tags.join(', ')}</p>
           {post.links.length > 0 && (
-            <p className="meta mt-5 mb-0 flex flex-wrap gap-x-5 gap-y-2">
+            <p className="doc-links">
               {post.links.slice(0, 2).map((l) => (
-                <a key={l.href} href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noreferrer' : undefined}>
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target={l.external ? '_blank' : undefined}
+                  rel={l.external ? 'noreferrer' : undefined}
+                >
                   {l.label}
                 </a>
               ))}
             </p>
           )}
-        </div>
-      </section>
+        </header>
 
-      <section className="row mt-8">
-        <div className="hang" />
-        <article className="prose marginalia max-w-[40rem]">{post.body}</article>
-      </section>
+        <article className="doc-article">{post.body}</article>
 
-      {post.links.length > 0 && (
-        <section className="row mt-9">
-          <div className="hang">Sources</div>
-          <ul className="muted mb-0 pl-4">
-            {post.links.map((l) => (
-              <li key={l.href} className="mb-2">
-                {l.external ? <a href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
-                            : <Link href={l.href}>{l.label}</Link>}
-              </li>
-            ))}
-          </ul>
+        {post.links.length > 0 && (
+          <section className="doc-section">
+            <p className="doc-section-label">Sources</p>
+            <div className="doc-section-body">
+              <ul>
+                {post.links.map((l) => (
+                  <li key={l.href}>
+                    {l.external ? (
+                      <a href={l.href} target="_blank" rel="noreferrer">
+                        {l.label}
+                      </a>
+                    ) : (
+                      <Link href={l.href}>{l.label}</Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
+        <section className="doc-section">
+          <p className="doc-section-label">Status</p>
+          <p className="doc-section-body">
+            {post.kind === 'PAPER'
+              ? 'Unpublished manuscript. Not peer reviewed; no priority claim is made.'
+              : 'Lab note. Describes the conditions a result was produced under, not a new claim.'}
+          </p>
         </section>
-      )}
-
-      <section className="row mt-8">
-        <div className="hang">Status</div>
-        <p className="meta m-0 max-w-[36rem]">
-          {post.kind === 'PAPER'
-            ? 'Unpublished manuscript. Not peer reviewed; no priority claim is made.'
-            : 'Lab note. Describes the conditions a result was produced under, not a new claim.'}
-        </p>
-      </section>
+      </div>
     </main>
   );
 }

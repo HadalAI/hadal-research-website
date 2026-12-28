@@ -2,22 +2,24 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navigation from '@/components/navigation';
 import { GeistSans } from 'geist/font/sans';
+import PufferCompanion from '@/components/puffer-companion';
 import { GeistMono } from 'geist/font/mono';
 import './fonts.css';
 import './globals.css';
+import './pages.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.hadal.run'),
   title: { default: 'Hadal — terminal coding agent', template: '%s — Hadal' },
   description:
-    'Hadal is a fast, local-first TUI coding agent in Rust. 313 providers, 3,544 models, tools, MCP, skills, memory and one-line install in a single terminal binary.',
+    'Hadal is a fast, local-first TUI coding agent in Rust. Tools, MCP, skills, memory and one-line install in a single terminal binary.',
   openGraph: {
     type: 'website',
     siteName: 'Hadal',
     url: '/',
     title: 'Hadal — terminal coding agent',
     description:
-      'Any subscription. Any model. One lean Rust terminal coding agent with 313 providers and 3,544 models.',
+      'Any subscription. Any model. One lean Rust terminal coding agent.',
   },
 };
 
@@ -29,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <header className="site-head">
             <Link href="/" className="wordmark">
               Hadal
-              <span className="wordmark-version">v0.2.0</span>
+              <span className="wordmark-version">v0.3.1</span>
             </Link>
             <Navigation />
           </header>
@@ -37,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <div className="site-main">{children}</div>
 
+        <PufferCompanion />
         <footer className="site-foot">
           <div className="site-shell foot-row">
             <span>© {new Date().getFullYear()} Hadal. A single Rust binary for your terminal.</span>

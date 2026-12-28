@@ -1,43 +1,59 @@
 import Link from 'next/link';
 import { PUBLICATIONS } from '@/lib/lab';
 import CopyCitation from '@/components/copy-citation';
+import { formatDate } from '@/lib/format';
 
 export const metadata = { title: 'Publications' };
 
+function plainLabel(value: string) {
+  const text = value.replace(/\s*·\s*/g, ', ').toLowerCase();
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 export default function PublicationsPage() {
   return (
-    <main className="sheet">
-      <section className="row pt-10 pb-0">
-        <div className="hang">§ Papers</div>
-        <div>
-          <h1 className="page-title">Publications</h1>
-          <p className="lede mt-5 mb-0 max-w-[34rem]">
+    <main className="doc-main">
+      <div className="site-shell">
+        <header className="doc-head">
+          <h1 className="doc-title">Publications</h1>
+          <p className="doc-lede">
             Every entry carries its records and the analysis code that produced its numbers.
             Preprints are labelled as preprints.
           </p>
-        </div>
-      </section>
+        </header>
 
-      {PUBLICATIONS.map((pub) => (
-        <section key={pub.slug} className="row mt-9">
-          <div className="hang">{pub.displayDate}<br />{pub.version}</div>
-          <article>
-            <h2 className="section-title max-w-[30rem]">
-              <Link href={`/blog/${pub.slug}`} className="entry-title">{pub.title}</Link>
-            </h2>
-            <p className="meta m-0">{pub.authors} · {pub.venue}</p>
-            <p className="muted mt-4">{pub.abstract}</p>
-            <p className="meta m-0 flex flex-wrap gap-x-5 gap-y-2">
-              {pub.links.map((l) => l.external ? (
-                <a key={l.label} href={l.href} target="_blank" rel="noreferrer">{l.label}</a>
-              ) : (
-                <Link key={l.label} href={l.href}>{l.label}</Link>
-              ))}
-              <CopyCitation bibtex={pub.bibtex} />
-            </p>
+        {PUBLICATIONS.map((pub) => (
+          <article key={pub.slug} className="doc-entry">
+            <div className="doc-entry-aside">
+              <span>{formatDate(pub.date)}</span>
+              <span>
+                {pub.version}, {plainLabel(pub.venue)}
+              </span>
+            </div>
+            <div>
+              <h2 className="doc-entry-title">
+                <Link href={`/blog/${pub.slug}`}>{pub.title}</Link>
+              </h2>
+              <p className="doc-meta">{pub.authors}</p>
+              <p className="doc-summary">{pub.abstract}</p>
+              <p className="doc-links">
+                {pub.links.map((l) =>
+                  l.external ? (
+                    <a key={l.label} href={l.href} target="_blank" rel="noreferrer">
+                      {l.label}
+                    </a>
+                  ) : (
+                    <Link key={l.label} href={l.href}>
+                      {l.label}
+                    </Link>
+                  )
+                )}
+                <CopyCitation bibtex={pub.bibtex} />
+              </p>
+            </div>
           </article>
-        </section>
-      ))}
+        ))}
+      </div>
     </main>
   );
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const TABS = [
   {
@@ -21,6 +21,16 @@ export default function InstallBox() {
   const [tab, setTab] = useState<TabId>('unix');
   const [copied, setCopied] = useState(false);
   const current = TABS.find((t) => t.id === tab) ?? TABS[0];
+
+  useEffect(() => {
+    const platform =
+      (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ??
+      navigator.platform ??
+      '';
+    if (/win/i.test(platform) || /Windows/i.test(navigator.userAgent)) {
+      setTab('windows');
+    }
+  }, []);
 
   const copy = async () => {
     try {

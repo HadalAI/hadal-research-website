@@ -31,7 +31,7 @@ export default function ModelsPage() {
     <main className="sheet">
       <section className="row pt-10 pb-0">
         <div className="hang">
-          <Link href="/" className="muted">← Home</Link>
+          <Link href="/" className="muted">Home</Link>
         </div>
         <div>
           <h1 className="page-title">Qori 1</h1>
@@ -55,7 +55,7 @@ export default function ModelsPage() {
       </section>
 
       <section className="row">
-        <div className="hang">§ Result</div>
+        <div className="hang">Result</div>
         <div>
           <p className="muted m-0 max-w-[34rem]">
             Scored by applying the emitted block to the real file: it counts only if the SEARCH
@@ -113,7 +113,7 @@ export default function ModelsPage() {
       </section>
 
       <section className="row">
-        <div className="hang">§ Trade-offs</div>
+        <div className="hang">Trade-offs</div>
         <div>
           <p className="muted m-0 max-w-[34rem]">
             Two post-trains are released. The multi-task version adds tool calling; it edits
@@ -151,7 +151,7 @@ export default function ModelsPage() {
       </section>
 
       <section className="row">
-        <div className="hang">§ Limits</div>
+        <div className="hang">Limits</div>
         <div>
           <p className="muted m-0 max-w-[34rem]">
             Everything below is measured, not hedged. It is here because a release page that only
@@ -185,7 +185,7 @@ export default function ModelsPage() {
       </section>
 
       <section className="row">
-        <div className="hang">§ Details</div>
+        <div className="hang">Details</div>
         <div>
           <table className="paper-table">
             <tbody>

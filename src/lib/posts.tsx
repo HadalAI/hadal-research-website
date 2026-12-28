@@ -18,12 +18,11 @@ export type Post = {
 
 const P = 'mt-5 text-[17.5px] leading-[1.72]';
 const LEAD = 'text-[20px] leading-[1.58] text-ink';
-const H2 = 'mt-12';
-const H3 = 'mt-8 font-serif text-[18px] font-semibold';
+const H2 = '';
+const H3 = '';
 const UL = 'mt-5 list-disc space-y-2 pl-5 text-[17.5px] leading-[1.7]';
-const CODE =
-  'mt-6 overflow-x-auto border-l-2 border-rule bg-[rgba(28,93,90,0.05)] px-5 py-4 font-mono text-[12.5px] leading-[1.75] text-ink';
-const NOTE = 'mt-8 border-l-2 border-rule pl-4 text-[16px] leading-[1.7] text-muted';
+const CODE = '';
+const NOTE = 'doc-note';
 
 function Table({
   head,
@@ -36,7 +35,7 @@ function Table({
 }) {
   return (
     <figure className={`mt-8 ${head.length > 3 ? 'lg:-mx-16 xl:-mx-24' : ''}`}>
-      <div className="doodle-table-wrap">
+      <div className="paper-table-wrap">
         <table
           className={`paper-table text-left ${head.length > 3 ? 'min-w-[660px]' : 'min-w-[300px]'}`}
         >
@@ -65,7 +64,7 @@ function Table({
           </tbody>
         </table>
       </div>
-      <figcaption className="mt-3 font-serif text-[13.5px] leading-relaxed text-muted">{caption}</figcaption>
+      <figcaption className="doc-caption">{caption}</figcaption>
     </figure>
   );
 }

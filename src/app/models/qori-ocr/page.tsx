@@ -33,7 +33,7 @@ export default function QoriOcrPage() {
       <section className="row pt-10 pb-0">
         <div className="hang">
           <Link href="/" className="muted">
-            ← Home
+            Home
           </Link>
         </div>
         <div>
@@ -67,7 +67,7 @@ export default function QoriOcrPage() {
       </section>
 
       <section className="row">
-        <div className="hang">§ Result</div>
+        <div className="hang">Result</div>
         <div>
           <p className="muted m-0 max-w-[34rem]">
             Word accuracy on the held-out crop sets, greedy CTC, no lexicon, no beam search.
@@ -116,7 +116,7 @@ export default function QoriOcrPage() {
       </section>
 
       <section className="row">
-        <div className="hang">§ Size and speed</div>
+        <div className="hang">Size and speed</div>
         <div>
           <p className="muted m-0 max-w-[34rem]">
             Where it does hold up is the budget. Single thread, one x86 core, batch 1, ONNX
@@ -125,9 +125,9 @@ export default function QoriOcrPage() {
           <table className="paper-table mt-6">
             <tbody>
               <tr><td>Parameters</td><td>3,126,864 after 30.4% structured pruning (4,492,032 before)</td></tr>
-              <tr><td>Disk, int8</td><td>4.05 MB static int8 · 7.69 MB dynamic int8 · 11.99 MB fp32</td></tr>
-              <tr><td>Latency, x86 1t</td><td>9.9 ms dynamic int8 · 11.4 ms static int8 · 16.8 ms fp32 (4.49M)</td></tr>
-              <tr><td>For scale</td><td>PP-OCRv6 small 25.4 ms / 21.2 MB · PP-OCRv6 tiny 5.1 ms / 4.46 MB</td></tr>
+              <tr><td>Disk, int8</td><td>4.05 MB static int8; 7.69 MB dynamic int8; 11.99 MB fp32</td></tr>
+              <tr><td>Latency, x86 1t</td><td>9.9 ms dynamic int8; 11.4 ms static int8; 16.8 ms fp32 (4.49M)</td></tr>
+              <tr><td>For scale</td><td>PP-OCRv6 small 25.4 ms / 21.2 MB; PP-OCRv6 tiny 5.1 ms / 4.46 MB</td></tr>
               <tr><td>Input</td><td>3×48×320, aspect preserved, 8 px per CTC step, ≤ 40 characters</td></tr>
               <tr><td>Charset</td><td>96 classes: 95 printable ASCII, case-sensitive</td></tr>
             </tbody>
@@ -136,7 +136,7 @@ export default function QoriOcrPage() {
       </section>
 
       <section className="row">
-        <div className="hang">§ Limits</div>
+        <div className="hang">Limits</div>
         <div>
           <p className="muted m-0 max-w-[34rem]">
             Measured, not hedged. A release page that only lists wins is not worth reading.
@@ -172,14 +172,14 @@ export default function QoriOcrPage() {
       </section>
 
       <section className="row">
-        <div className="hang">§ Details</div>
+        <div className="hang">Details</div>
         <div>
           <table className="paper-table">
             <tbody>
               <tr><td>Architecture</td><td>Depthwise MetaFormer (RepDW mixers, four late attention blocks), BiGRU neck, CTC head</td></tr>
               <tr><td>Training</td><td>300,000 MJSynth + 6,106 real crops; 82,854 steps + 8 epochs; one T4; $0.92 billed</td></tr>
               <tr><td>Validation</td><td>CER 0.1789, 65.5% exact match on 615 held-out crops</td></tr>
-              <tr><td>Held out</td><td>IIIT-5K 3,000 · SVT 647 · ICDAR-2015 2,075</td></tr>
+              <tr><td>Held out</td><td>IIIT-5K 3,000; SVT 647; ICDAR-2015 2,075</td></tr>
               <tr><td>Formats</td><td>ONNX fp32, dynamic int8, static int8 (QOperator)</td></tr>
               <tr><td>Runtime</td><td>onnxruntime + numpy + pillow; no torch, no paddle</td></tr>
               <tr><td>Licence</td><td>Research use; training crops carry ICDAR/SVT/IIIT-5K research terms</td></tr>
