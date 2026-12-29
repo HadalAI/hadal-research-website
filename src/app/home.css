@@ -7,7 +7,7 @@
   --on-dark-muted: #9aa39c;
   --hero-muted: #3d3716;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  background: var(--paper);
+  background: transparent;
   color: var(--ink);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   font-size: 16px;

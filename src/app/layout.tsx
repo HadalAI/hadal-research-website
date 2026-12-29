@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navigation from '@/components/navigation';
 import { GeistSans } from 'geist/font/sans';
-import PufferCompanion from '@/components/puffer-companion';
 import { GeistMono } from 'geist/font/mono';
 import './fonts.css';
 import './globals.css';
@@ -27,6 +26,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body>
+        <div className="puffer-backdrop" aria-hidden="true">
+          <img src="/pufferfish.svg" alt="" width={390} height={340} />
+        </div>
         <div className="site-shell">
           <header className="site-head">
             <Link href="/" className="wordmark">
@@ -39,7 +41,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <div className="site-main">{children}</div>
 
-        <PufferCompanion />
         <footer className="site-foot">
           <div className="site-shell foot-row">
             <span>© {new Date().getFullYear()} Hadal. A single Rust binary for your terminal.</span>
